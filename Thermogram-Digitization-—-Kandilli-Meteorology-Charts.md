@@ -1,5 +1,3 @@
-# Thermogram Digitization — Kandilli Meteorology Charts
-
 This repository contains a toolchain to digitize historical **thermogram (temperature) charts** from **Kandilli Observatory** archives, converting scanned chart images (e.g., `.tiff`) into **structured time-series data**.
 
 ## Goal
