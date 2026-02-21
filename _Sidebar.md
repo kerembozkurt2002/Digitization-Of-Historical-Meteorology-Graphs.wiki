@@ -1,2 +1,7 @@
 ## Meeting Notes
 - [Meeting Notes 1](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Meeting-Notes-Week-1)
+
+## Project Planning
+- [Use Cases](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Use-Cases)
+- [Scenarios](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Scenarios)
+- [Mockup Screens](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Mockup-Screens)
