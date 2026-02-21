@@ -1,11 +1,11 @@
 # Pages — Content Overview
 
 ## Reference wireframes
-<img width="600" alt="Workspace (empty state)" src="https://github.com/user-attachments/assets/9b2f97fe-b7a0-41f7-bc50-c910a6b4d465" />
+<img width="900" alt="Workspace (empty state)" src="https://github.com/user-attachments/assets/9b2f97fe-b7a0-41f7-bc50-c910a6b4d465" />
 
-<img width="600" alt="Workspace (image loaded + controls)" src="https://github.com/user-attachments/assets/e0524c28-8348-4744-9bcb-4ca6147175f7" />
+<img width="900" alt="Workspace (image loaded + controls)" src="https://github.com/user-attachments/assets/e0524c28-8348-4744-9bcb-4ca6147175f7" />
 
-<img width="600" alt="Export page" src="https://github.com/user-attachments/assets/f3e3410b-4d47-4095-a6e9-e683e33e7812" />
+<img width="900" alt="Export page" src="https://github.com/user-attachments/assets/f3e3410b-4d47-4095-a6e9-e683e33e7812" />
 
 Accessible in [here!](https://codepen.io/selcukersoy/pen/RNRXdyZ)
 
