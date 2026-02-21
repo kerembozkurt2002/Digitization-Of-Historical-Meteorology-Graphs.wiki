@@ -1,5 +1,3 @@
-# Use Cases
-
 <details>
 <summary><strong>UC1 — Upload Chart & Select Format</strong></summary>
 
