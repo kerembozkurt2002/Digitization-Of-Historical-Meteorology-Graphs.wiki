@@ -1,4 +1,4 @@
-# Thermogram Digitization — Backend Summary (Short & Clear)
+# Thermogram Digitization — Backend Summary 
 
 > **Project:** Kandilli Observatory Historical Thermogram Digitization  
 > **Goal:** Convert scanned thermogram charts into a clean **(datetime, temperature °C)** time-series.  
@@ -66,15 +66,8 @@ Show overlay (curve on original), allow corrections, export CSV/JSON.
 
 ---
 
-## 4) Recommended Model Choices (Practical)
 
-- **Curve extraction:** **Hybrid CV + lightweight U-Net**
-- **OCR:** **EasyOCR** for printed axis labels; handwriting OCR is optional / later
-- **Format detection:** folder-path rules (already encoded)
-
----
-
-## 5) Backend Architecture (Simple, Scalable)
+## 4) Backend Architecture (Simple, Scalable)
 
 - **API:** FastAPI (REST + optional WebSocket updates)
 - **Async processing:** Celery + Redis (image processing is heavy)
@@ -86,7 +79,7 @@ Show overlay (curve on original), allow corrections, export CSV/JSON.
 
 ---
 
-## 6) Minimal Data Model
+## 5) Minimal Data Model
 
 - **Chart**: filename, date, format, status, overall_confidence, paths (original/overlay)
 - **DataPoint**: chart_id, datetime, temperature_c, confidence, corrected flag
@@ -97,7 +90,7 @@ Show overlay (curve on original), allow corrections, export CSV/JSON.
 
 ---
 
-## 7) Open Questions (Advisor Discussion)
+## 6) Open Questions
 
 1. **Two curves in early charts:** what do they represent? extract one or both?
 2. **1980 TERMOGRAM_1 vs TERMOGRAM_2:** duplicate instruments or different signals?
@@ -106,6 +99,3 @@ Show overlay (curve on original), allow corrections, export CSV/JSON.
 5. **Where will it run:** local vs lab server vs cloud (GPU availability affects ML choice)
 
 ---
-
-## What we’ll say tomorrow (one-liner)
-“We designed a 6-stage pipeline: preprocess → calibrate axes → segment the curve (hybrid CV + small U-Net) → digitize to time-series → validate with confidence scoring → human review + export, with a FastAPI + Celery + Postgres backend to process batches reliably.”
