@@ -6,3 +6,6 @@
 - [Scenarios](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Scenarios)
 - [Mockup Screens](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Mockup-Screens)
 - [Backend Analysis](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Backend-Analysis)
+
+## Application Status
+- [March 2 Application Status](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/March-2-Application-Status)
