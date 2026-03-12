@@ -14,10 +14,12 @@ Scanned thermogram images may contain various issues:
 
 ### Solution
 
-A 7-step manual calibration system allows users to:
-- Correct image rotation
-- Adjust vertical line curvature
-- Precisely define line spacing
+A 7-step manual calibration system that:
+- **Rotates the image** (not the grid) to correct skew
+- Adjusts vertical line curvature
+- Precisely defines line spacing
+
+**Key Principle**: The image is rotated around the first reference point, then grid lines are drawn straight. This ensures accurate coordinate mapping.
 
 ---
 
@@ -25,51 +27,49 @@ A 7-step manual calibration system allows users to:
 
 ### Phase 1: Horizontal Calibration (Steps 1-3)
 
-This phase calibrates horizontal lines and determines image rotation.
+This phase calibrates horizontal lines and corrects image rotation.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  STEP 1: Horizontal Line Start Point                    │
+│  STEP 1: Horizontal Line Start Point                   │
 │                                                         │
 │  • Click the LEFT end of a horizontal grid line         │
 │  • Enter the temperature value (e.g., 30°C)             │
 │                                                         │
 │         H1 ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━        │
 │            ↑                                            │
-│         Click here                                      │
+│         Click here (rotation center)                    │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
-│  STEP 2: Horizontal Line End Point (Rotation)           │
+│  STEP 2: Horizontal Line End Point                      │
 │                                                         │
 │  • Click the RIGHT end of the SAME horizontal line      │
-│  • The angle between two points = Rotation angle        │
+│  • Rotation angle is calculated                         │
+│  • ⚠ IMAGE IS ROTATED before proceeding to step 3      │
 │                                                         │
-│         H1 ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━● H2        │
-│            ↑                                ↑           │
-│         Start                             End           │
+│         H1 ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━● H2       │
 │                                                         │
 │  Rotation = atan2(y2 - y1, x2 - x1)                     │
+│  Image rotated around H1 (first click)                  │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
 │  STEP 3: Horizontal Spacing Adjustment                  │
 │                                                         │
+│  • Working on ROTATED image now                         │
 │  • Use slider to adjust line spacing                    │
-│  • Rotation is auto-applied to the preview              │
-│  • Adjust until lines match the grid                    │
+│  • Lines are drawn perfectly horizontal                 │
 │                                                         │
 │    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 30°C    │
 │                     ↕ spacing                           │
 │    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 25°C    │
-│                     ↕ spacing                           │
-│    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20°C    │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ### Phase 2: Vertical Calibration (Steps 4-7)
 
-This phase calibrates vertical lines. The image is already rotated.
+This phase calibrates vertical lines with curvature on the **already rotated** image.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -77,55 +77,50 @@ This phase calibrates vertical lines. The image is already rotated.
 │                                                         │
 │  • Click the TOP of a vertical grid line                │
 │  • Enter the time value (e.g., 12:00)                   │
+│  • Top point should touch the top horizontal line       │
 │                                                         │
-│                    V1 ●                                 │
-│                       │                                 │
-│                       │                                 │
-│                       │                                 │
-│                       ↓                                 │
+│    ━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━        │
+│              │ ← V1 Top                                 │
+│              │                                          │
+│              │                                          │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
 │  STEP 5: Vertical Line Bottom Point                     │
 │                                                         │
 │  • Click the BOTTOM of the SAME vertical line           │
-│  • These two points are used for curvature calculation  │
+│  • This defines the curve shape                         │
 │                                                         │
-│                    V1 ●                                 │
-│                       │                                 │
-│                       │                                 │
-│                       │                                 │
-│                    V2 ●                                 │
+│              │                                          │
+│              │                                          │
+│              │                                          │
+│              ● ← V1 Bottom                              │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
 │  STEP 6: Curvature Adjustment                           │
 │                                                         │
-│  • "Bend Center" slider: Center point of the curve      │
-│  • "Curvature" slider: Amount of curvature (pixels)     │
+│  • "Bend Center" slider: Y position of curve apex       │
+│  • "Curvature" slider: Horizontal offset in pixels      │
 │                                                         │
-│     Straight    →    Curved                             │
-│         │                  )                            │
-│         │                 )                             │
-│         │                )   ← curvature                │
-│         │                 )                             │
-│         │                  )                            │
+│         │         )         Curvature formula:          │
+│         │        )          offset = c * (y-t)(b-y)     │
+│         │       )                    ─────────────      │
+│         │      )                     (m-t)(b-m)         │
+│         │     )                                         │
+│       straight → curved                                 │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
 │  STEP 7: Vertical Spacing Adjustment                    │
 │                                                         │
 │  • Use slider to adjust line spacing                    │
-│  • Adjust until all vertical lines match the grid       │
+│  • All vertical lines share the same curvature          │
 │                                                         │
 │    12:00  13:00  14:00  15:00  16:00                    │
-│      │      │      │      │      │                      │
 │      )      )      )      )      )                      │
-│     )      )      )      )      )                       │
-│      )      )      )      )      )                      │
-│      │      │      │      │      │                      │
-│      ↔                                                  │
-│   spacing                                               │
+│       )      )      )      )      )                     │
+│        )      )      )      )      )                    │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -133,71 +128,103 @@ This phase calibrates vertical lines. The image is already rotated.
 
 ## Alignment Mode (Quick Alignment)
 
-If a template has been previously calibrated, full calibration is not required for new images. Just 2 clicks align the grid.
+For previously calibrated templates, only 2 clicks are needed to align the grid on new images.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  ALIGNMENT STEP 1: Reference Point                      │
+│  ALIGNMENT STEP 1: Anchor Point                         │
 │                                                         │
 │  • Click the intersection of saved temperature          │
 │    and time values (e.g., 30°C × 12:00)                 │
+│  • This becomes the rotation center                     │
 │                                                         │
-│                       A1 ●                              │
-│    ━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━ 30°C          │
-│                         │                               │
+│    ━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━ 30°C     │
+│                         │ ← Click here                  │
 └─────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────┐
-│  ALIGNMENT STEP 2: Line End (Rotation)                  │
+│  ALIGNMENT STEP 2: Horizontal End                       │
 │                                                         │
 │  • Click the RIGHT end of the SAME horizontal line      │
-│  • Rotation is calculated and grid is applied           │
+│  • Image is rotated around anchor point                 │
+│  • Grid is applied with saved spacing/curvature         │
 │                                                         │
-│                       A1 ●━━━━━━━━━━━━━━━━━━● A2        │
-│    ━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━ 30°C     │
-│                         │                               │
+│    ━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━● 30°C     │
+│                         ↑                    ↑          │
+│                      Anchor              End point      │
 └─────────────────────────────────────────────────────────┘
 ```
+
+**After alignment:**
+- Image is rotated to correct any skew
+- Saved calibration values (spacing, curvature) are applied
+- Grid is drawn with straight horizontal lines and curved vertical lines
 
 ---
 
 ## Technical Details
 
-### Rotation Calculation
+### Image Rotation
+
+The image is rotated using canvas transform, with the first reference point as center:
 
 ```javascript
-// Angle between two points (radians)
-const dx = endPoint.x - startPoint.x;
-const dy = endPoint.y - startPoint.y;
-const rotationAngle = Math.atan2(dy, dx);
-
-// Apply rotation on canvas
-ctx.translate(pivotX, pivotY);
-ctx.rotate(-rotationAngle);  // Rotate in opposite direction
-ctx.translate(-pivotX, -pivotY);
+// Rotation around anchor point (center stays fixed)
+ctx.translate(anchorX, anchorY);
+ctx.rotate(-rotationAngle);  // Negative to correct skew
+ctx.translate(-anchorX, -anchorY);
+ctx.drawImage(image, 0, 0);
 ```
 
 ### Curvature Formula
 
-Parabolic curvature for vertical lines:
+Vertical lines use a parabolic curve:
+
+```
+x(y) = x_base + offset(y)
+
+Where:
+  x_base = linear interpolation from topPoint to bottomPoint
+
+  offset = curvature × (y - topY) × (bottomY - y)
+           ─────────────────────────────────────
+           (centerY - topY) × (bottomY - centerY)
+
+Parameters:
+  curvature: Maximum horizontal offset in pixels
+  centerY: Y coordinate where curve reaches maximum offset
+  topY, bottomY: Endpoints of the reference vertical line
+```
+
+### Grid Drawing
+
+After image rotation, grid lines are drawn straight:
 
 ```javascript
-// Parabola formula
-const denominator = (centerY - topY) * (bottomY - centerY);
-const offset = curvature * (y - topY) * (bottomY - y) / denominator;
+// Horizontal lines - perfectly horizontal
+for (const yPos of horizontalPositions) {
+  ctx.moveTo(0, yPos);
+  ctx.lineTo(imageWidth, yPos);
+}
 
-// X offset calculated for each y coordinate
-const x = xBase + offset;
+// Vertical lines - with curvature only
+for (const lineX of verticalPositions) {
+  for (let y = topY; y <= bottomY; y++) {
+    const x = calculateCurveX(lineX, y, curvature, centerY);
+    // Draw point at (x, y)
+  }
+}
 ```
 
 ### Data Structure
 
-Calibration data is stored in JSON format:
+Calibration data stored in JSON:
 
 ```json
 {
   "template_id": "4_gunluk-1",
   "calibrated_at": "2024-01-15T10:30:00Z",
+  "image_dimensions": { "width": 2000, "height": 1000 },
   "horizontal": {
     "top": { "x": 150, "y": 100 },
     "end_point": { "x": 1800, "y": 102 },
@@ -214,10 +241,16 @@ Calibration data is stored in JSON format:
     "spacing": 32.3
   },
   "derived": {
+    "top_point": { "x": 200, "y": 100 },
+    "bottom_point": { "x": 205, "y": 800 },
+    "curve_center_y": 450,
+    "curve_coeff_a": 15,
+    "line_spacing": 32.3,
+    "horizontal_spacing": 25.5,
+    "rotation_angle": 0.0012,
     "reference_hour": 12,
     "reference_minute": 0,
-    "reference_temp": 30,
-    "rotation_angle": 0.0012
+    "reference_temp": 30
   }
 }
 ```
@@ -226,13 +259,25 @@ Calibration data is stored in JSON format:
 
 ## User Interface
 
+### Header Buttons
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  Thermogram Digitizer              [Align] [Calibrate]   │
+│  Kandilli Observatory                                    │
+└──────────────────────────────────────────────────────────┘
+
+- Align: Opens alignment mode (enabled when calibration exists)
+- Calibrate: Opens full 7-step calibration
+```
+
 ### Calibration Modal
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│  Grid Calibration          [4_gunluk-1]  [Horizontal]   ✕  │
+│  Grid Calibration          [template-id]  [Horizontal]     │
 ├────────────────────────────────────────────────────────────┤
-│  ████████████░░░░░░░░░░░░░░░░░░░░░  Step 2 of 7            │
+│  ████████░░░░░░░░░░░░░░░░░░░░░░░░░░  Step 2 of 7          │
 ├────────────────────────────────────────────────────────────┤
 │  Step 2: Click the RIGHT end of the SAME horizontal line   │
 │                                                            │
@@ -241,23 +286,10 @@ Calibration data is stored in JSON format:
 │                                                            │
 │                    [IMAGE CANVAS]                          │
 │                                                            │
-│              Zoom and pan supported                        │
+│              Zoom: scroll, Pan: drag                       │
 │                                                            │
 ├────────────────────────────────────────────────────────────┤
-│  [-] 100% [+]                    [Reset] [Back] [Next]     │
-└────────────────────────────────────────────────────────────┘
-```
-
-### Slider Controls
-
-Sliders are displayed during spacing and curvature steps:
-
-```
-┌────────────────────────────────────────────────────────────┐
-│  Horizontal Spacing: [==============●=====] 25.5 px        │
-│                      5 px          50 px        100 px     │
-├────────────────────────────────────────────────────────────┤
-│  Rotation applied: 0.06°                                   │
+│  [−] 100% [+]           [Reset] [Back] [Next/Rotating...]  │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -278,10 +310,9 @@ Sliders are displayed during spacing and curvature steps:
               ┌──────────────┴──────────────┐
               │                             │
               ▼                             ▼
-    ┌─────────────────┐           ┌─────────────────┐
-    │  Calibration    │           │  Calibration    │
-    │  NOT EXISTS     │           │  EXISTS         │
-    └────────┬────────┘           └────────┬────────┘
+     ┌────────────────┐            ┌────────────────┐
+     │ No calibration │            │ Has calibration│
+     └───────┬────────┘            └───────┬────────┘
              │                             │
              ▼                             ▼
     ┌─────────────────┐           ┌─────────────────┐
@@ -289,12 +320,19 @@ Sliders are displayed during spacing and curvature steps:
     │  Calibration    │           │  Alignment      │
     └────────┬────────┘           └────────┬────────┘
              │                             │
+             ▼                             ▼
+    ┌─────────────────┐           ┌─────────────────┐
+    │ Rotate Image    │           │ Rotate Image    │
+    │ (after step 2)  │           │ (after step 2)  │
+    └────────┬────────┘           └────────┬────────┘
+             │                             │
              └──────────────┬──────────────┘
                             │
                             ▼
                    ┌─────────────────┐
-                   │  Apply Grid     │
-                   │  & Extract Data │
+                   │  Draw Grid      │
+                   │  (straight H,   │
+                   │   curved V)     │
                    └─────────────────┘
 ```
 
@@ -306,34 +344,39 @@ Sliders are displayed during spacing and curvature steps:
 thermogram-app/
 ├── src/
 │   ├── stores/
-│   │   └── calibrationStore.ts    # Calibration state management
+│   │   ├── calibrationStore.ts    # Calibration modal state
+│   │   └── imageStore.ts          # Image and grid state
 │   ├── components/
-│   │   └── CalibrationModal/
-│   │       ├── CalibrationModal.tsx   # Main modal component
-│   │       ├── CalibrationCanvas.tsx  # Interactive canvas
-│   │       └── CalibrationModal.css   # Styles
+│   │   ├── CalibrationModal/
+│   │   │   ├── CalibrationModal.tsx  # 7-step wizard
+│   │   │   └── CalibrationCanvas.tsx # Interactive canvas
+│   │   └── Workspace/
+│   │       └── GridOverlay.tsx    # Grid rendering
+│   ├── utils/
+│   │   └── imageRotation.ts       # Image rotation utility
 │   └── hooks/
-│       └── useImageLoader.ts      # Image loading + calibration
+│       └── useProcessing.ts       # Calibration loading
 ├── backend/
-│   ├── calibrations/              # Saved calibration files
-│   │   ├── 4_gunluk-1.json
-│   │   └── haftalik-1.json
+│   ├── calibrations/              # Saved calibration JSON files
+│   │   └── [template-id].json
 │   └── pipeline/
-│       └── calibration_processor.py  # Calibration processing
+│       └── calibration_processor.py  # Calibration save/load
 └── src-tauri/
-    └── src/lib.rs                 # Rust Tauri commands
+    └── src/lib.rs                 # Tauri commands
 ```
 
 ---
 
 ## Summary
 
-With this calibration system:
+Key features of this calibration system:
 
-1. **Precise Digitization**: Manual rotation and curvature correction enables high-accuracy pixel-to-value conversion
+1. **Image-First Rotation**: Skewed images are rotated before calibration continues, ensuring all coordinates are in a corrected reference frame
 
-2. **Efficient Workflow**: Once calibrated, a template can be reused for all images of the same format
+2. **Straight Grid Lines**: After rotation, horizontal lines are perfectly horizontal; only vertical lines have curvature
 
-3. **Flexibility**: Different template types (daily, weekly) and different stations are supported
+3. **Anchor-Based Transform**: Rotation always occurs around the first clicked point, preventing coordinate drift
 
-4. **User-Friendly**: Visual feedback makes the calibration process intuitive
+4. **Template Reuse**: Once calibrated, a template can be quickly aligned on new images with just 2 clicks
+
+5. **Visual Feedback**: Real-time preview during slider adjustments makes calibration intuitive
