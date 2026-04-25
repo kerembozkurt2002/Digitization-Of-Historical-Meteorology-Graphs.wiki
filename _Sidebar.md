@@ -11,3 +11,4 @@
 - [Grid Calibration System](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Grid-Calibration-System)
 ## Application Status
 - [March 2](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/March-2-Application-Status)
+- [Curve Extraction Algorithm Summary](https://github.com/kerembozkurt2002/Digitization-Of-Historical-Meteorology-Graphs/wiki/Curve-Extraction-Algorithm-Summary)
